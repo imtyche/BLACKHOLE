@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImhvbGVHcmFkIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwMDAwMDAiLz48c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzBhMGEyYSIvPjxzdG9wIG9mZnNldD0iODUlIiBzdG9wLWNvbG9yPSIjMWEwYTNhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmExMDRhIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9Imdsb3dHcmFkIiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1MCUiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmZjY2MDAiIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iNzAlIiBzdG9wLWNvbG9yPSIjZmY2NjAwIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ijg1JSIgc3RvcC1jb2xvcj0iI2ZmODgwMCIgc3RvcC1vcGFjaXR5PSIwLjMiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNmZmFhNDQiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGZpbHRlciBpZD0ic3Rhckdsb3ciPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjAuMyIgcmVzdWx0PSJibHVyIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJibHVyIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxMiIgZmlsbD0iIzA1MDUwZiIvPjxnIGZpbHRlcj0idXJsKCNzdGFyR2xvdykiPjxjaXJjbGUgY3g9IjgiIGN5PSI3IiByPSIwLjgiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNyIvPjxjaXJjbGUgY3g9IjE1IiBjeT0iNCIgcj0iMC41IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjUiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjkiIHI9IjAuNyIgZmlsbD0iI2FhY2NmZiIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzIiByPSIwLjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuOCIvPjxjaXJjbGUgY3g9IjQyIiBjeT0iNiIgcj0iMC45IiBmaWxsPSIjZmZkZGFhIiBvcGFjaXR5PSIwLjciLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjQiIHI9IjAuNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC41Ii8+PGNpcmNsZSBjeD0iNTgiIGN5PSI4IiByPSIwLjciIGZpbGw9IiNhYWNjZmYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjYiIGN5PSIxOCIgcj0iMC42IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjE0IiByPSIwLjQiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNCIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjAuOCIgZmlsbD0iI2ZmZGRhYSIgb3BhY2l0eT0iMC41Ii8+PGNpcmNsZSBjeD0iNTIiIGN5PSIxNSIgcj0iMC42IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjciLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjIwIiByPSIwLjUiIGZpbGw9IiNhYWNjZmYiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjQiIGN5PSIzMCIgcj0iMC43IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSIxMCIgY3k9IjM1IiByPSIwLjUiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNCIvPjxjaXJjbGUgY3g9IjU1IiBjeT0iMjgiIHI9IjAuOCIgZmlsbD0iI2ZmZGRhYSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNjIiIGN5PSIzNCIgcj0iMC41IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjUiLz48Y2lyY2xlIGN4PSI4IiBjeT0iNDUiIHI9IjAuNiIgZmlsbD0iI2FhY2NmZiIgb3BhY2l0eT0iMC41Ii8+PGNpcmNsZSBjeD0iMTgiIGN5PSI1MCIgcj0iMC43IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjYiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQ0IiByPSIwLjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjU2IiBjeT0iNDgiIHI9IjAuOCIgZmlsbD0iI2ZmZGRhYSIgb3BhY2l0eT0iMC42Ii8+PGNpcmNsZSBjeD0iNjAiIGN5PSI1NSIgcj0iMC41IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjQiLz48Y2lyY2xlIGN4PSI1IiBjeT0iNTYiIHI9IjAuNyIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC41Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI2MCIgcj0iMC41IiBmaWxsPSIjYWFjY2ZmIiBvcGFjaXR5PSIwLjQiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjUyIiByPSIwLjYiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9IjAuNiIvPjxjaXJjbGUgY3g9IjQ0IiBjeT0iNTgiIHI9IjAuNyIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC41Ii8+PGNpcmNsZSBjeD0iNTIiIGN5PSI2MCIgcj0iMC41IiBmaWxsPSIjZmZkZGFhIiBvcGFjaXR5PSIwLjQiLz48ZyBvcGFjaXR5PSIwLjkiPjxjaXJjbGUgY3g9IjE3IiBjeT0iMjgiIHI9IjEuMiIgZmlsbD0iI2ZmZmZmZiIvPjxsaW5lIHgxPSIxNyIgeTE9IjI1LjUiIHgyPSIxNyIgeTI9IjMwLjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIwLjMiIG9wYWNpdHk9IjAuNSIvPjxsaW5lIHgxPSIxNC41IiB5MT0iMjgiIHgyPSIxOS41IiB5Mj0iMjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIwLjMiIG9wYWNpdHk9IjAuNSIvPjwvZz48ZyBvcGFjaXR5PSIwLjgiPjxjaXJjbGUgY3g9IjQ2IiBjeT0iMTgiIHI9IjEiIGZpbGw9IiNhYWNjZmYiLz48bGluZSB4MT0iNDYiIHkxPSIxNiIgeDI9IjQ2IiB5Mj0iMjAiIHN0cm9rZT0iI2FhY2NmZiIgc3Ryb2tlLXdpZHRoPSIwLjMiIG9wYWNpdHk9IjAuNCIvPjxsaW5lIHgxPSI0NCIgeTE9IjE4IiB4Mj0iNDgiIHkyPSIxOCIgc3Ryb2tlPSIjYWFjY2ZmIiBzdHJva2Utd2lkdGg9IjAuMyIgb3BhY2l0eT0iMC40Ii8+PC9nPjwvZz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSIxOCIgZmlsbD0idXJsKCNob2xlR3JhZCkiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMyIgcng9IjIyIiByeT0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ODMzIiBzdHJva2Utd2lkdGg9IjAuOCIgb3BhY2l0eT0iMC4zIiBzdHJva2UtZGFzaGFycmF5PSI0IDMiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMyIgcng9IjE5IiByeT0iNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZhYTU1IiBzdHJva2Utd2lkdGg9IjAuNSIgb3BhY2l0eT0iMC4yIiBzdHJva2UtZGFzaGFycmF5PSIzIDQiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSIxOCIgZmlsbD0idXJsKCNnbG93R3JhZCkiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSIxMiIgZmlsbD0iIzAwMDAwMCIgb3BhY2l0eT0iMC44Ii8+PGVsbGlwc2UgY3g9IjMyIiBjeT0iMzMiIHJ4PSIxNCIgcnk9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmNjYyMiIgc3Ryb2tlLXdpZHRoPSIwLjQiIG9wYWNpdHk9IjAuMTUiLz48ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMyIgcng9IjEwIiByeT0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4ODQ0IiBzdHJva2Utd2lkdGg9IjAuMyIgb3BhY2l0eT0iMC4xIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSIyNyIgcj0iMC42IiBmaWxsPSIjZmZjYzY2IiBvcGFjaXR5PSIwLjE1Ii8+PGNpcmNsZSBjeD0iNDIiIGN5PSIyNyIgcj0iMC41IiBmaWxsPSIjZmZjYzY2IiBvcGFjaXR5PSIwLjEyIi8+PGNpcmNsZSBjeD0iMjYiIGN5PSI0MCIgcj0iMC40IiBmaWxsPSIjZmZjYzY2IiBvcGFjaXR5PSIwLjEiLz48Y2lyY2xlIGN4PSIzOCIgY3k9IjQwIiByPSIwLjUiIGZpbGw9IiNmZmNjNjYiIG9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACKHOLE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/css/search.css">
+    <!-- Markdown 解析库 -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/js/search.js" defer></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        void: {
+                            950: '#030712',
+                            900: '#0a0f1c',
+                            800: '#111827',
+                            700: '#1e293b'
+                        },
+                        nebula: {
+                            purple: '#a855f7',
+                            pink: '#ec4899',
+                            cyan: '#22d3ee',
+                            blue: '#3b82f6'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-purple': '0 0 20px rgba(168, 85, 247, 0.35)',
+                        'glow-cyan': '0 0 20px rgba(34, 211, 238, 0.3)',
+                        'glow-pink': '0 0 15px rgba(236, 72, 153, 0.4)',
+                        'inner-glow': 'inset 0 0 30px rgba(168, 85, 247, 0.08)'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+
+<!-- 星空层 -->
+<div class="fixed inset-0 stars pointer-events-none z-0"></div>
+<!-- 黑洞光晕 -->
+<div class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] blackhole-glow pointer-events-none z-0"></div>
+
+<!-- 主题切换组件 -->
+<div class="theme-widget-container" id="themeWidget">
+    <div class="theme-panel" id="themePanel">
+        <div class="theme-panel-title">🎨 配色主题</div>
+        <div class="theme-grid">
+            <div class="theme-btn" data-theme="dark" onclick="selectTheme('dark')">🌙 暗黑</div>
+            <div class="theme-btn" data-theme="light" onclick="selectTheme('light')">💡 明亮</div>
+            <div class="theme-btn" data-theme="forest" onclick="selectTheme('forest')">🌲 森林</div>
+            <div class="theme-btn" data-theme="sunset" onclick="selectTheme('sunset')">🌅 暮色</div>
+            <div class="theme-btn" data-theme="ocean" onclick="selectTheme('ocean')">🌊 海洋</div>
+            <div class="theme-btn" data-theme="cyber" onclick="selectTheme('cyber')">🦄 赛博</div>
+            <div class="theme-btn" data-theme="sakura" onclick="selectTheme('sakura')">🌸 樱花</div>
+            <div class="theme-btn" data-theme="aurora" onclick="selectTheme('aurora')">🌿 极光</div>
+            <div class="theme-btn" data-theme="nebula" onclick="selectTheme('nebula')">🌌 星云</div>
+            <div class="theme-btn" data-theme="lava" onclick="selectTheme('lava')">🔥 熔岩</div>
+            <div class="theme-btn" data-theme="glacier" onclick="selectTheme('glacier')">❄️ 冰川</div>
+            <div class="theme-btn" data-theme="neon" onclick="selectTheme('neon')">🌈 霓虹</div>
+        </div>
+    </div>
+    <button class="theme-trigger" title="切换主题" onclick="toggleThemePanel(event)">🎨</button>
+</div>
+
+<!-- 顶部导航 -->
+<header class="relative z-30 border-b backdrop-blur-md transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="relative w-9 h-9">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-br from-purple-600 via-pink-600 to-cyan-500 animate-pulse-slow opacity-80 logo-ring"></div>
+                <div class="absolute inset-1 rounded-full flex items-center justify-center logo-core">
+                    <div class="w-3 h-3 rounded-full bg-gradient-to-br from-purple-400 to-pink-500 shadow-glow-purple logo-dot"></div>
+                </div>
+            </div>
+            <div>
+                <span class="font-orbitron font-bold tracking-wider text-lg logo-text">BLACKHOLE</span>
+                <span class="block text-[10px] tracking-[0.2em] uppercase logo-sub">Archive System</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <!-- 搜索区 -->
+    <section class="relative rounded-2xl border backdrop-blur-sm p-6 mb-8 shadow-inner-glow transition-colors duration-300 search-panel">
+        <div class="absolute -top-px left-8 right-8 h-px search-panel-line"></div>
+
+        <div class="flex items-center gap-3 mb-5">
+            <label hidden="hidden" class="text-xs font-medium tracking-wider uppercase whitespace-nowrap">索引节点</label>
+            <input hidden="hidden" id="indexName" type="text" value="gz_memory"
+                   class="cosmic-input flex-1 px-4 py-2 text-sm rounded-lg focus:outline-none transition-all"
+                   placeholder="输入索引名称">
+        </div>
+
+        <div class="flex gap-3">
+            <div class="relative flex-1">
+                <input id="queryInput" type="text" placeholder='在虚无中探索沉积的记忆碎片...'
+                       class="cosmic-input w-full pl-11 pr-4 py-3 text-base rounded-xl focus:outline-none transition-all"
+                       onkeydown="if(event.key==='Enter') doSearch()">
+                <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-5 h-5 search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+            <button onclick="doSearch()"
+                    class="group relative inline-flex items-center gap-2 px-4 py-2 rounded-lg overflow-hidden transition-all btn-primary"
+                    id="searchBtn" title="搜索">
+                <svg class="relative w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="relative text-sm font-medium">探测</span>
+            </button>
+            <button onclick="showForm()"
+                    class="group relative inline-flex items-center gap-2 px-4 py-2 rounded-lg overflow-hidden transition-all btn-secondary">
+                <svg class="relative w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span class="relative text-sm font-medium">新增</span>
+            </button>
+        </div>
+        <p class="mt-2 text-[11px] opacity-50 search-hint">语法提示：空格=AND · "短语" · A OR B · -排除词 · user:名字 · id:标识</p>
+    </section>
+
+    <!-- 状态 -->
+    <div id="status" class="mb-4 text-sm text-center min-h-[20px]"></div>
+
+    <!-- 搜索工具栏：排序 + 筛选（有结果时显示，合并为单行） -->
+    <div id="searchToolbar" class="hidden mb-5">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-2">
+            <span class="text-[11px] uppercase tracking-wider opacity-60 field-label">排序</span>
+            <button type="button" class="sort-chip active" data-sort="score" onclick="setSort('score')">相关度</button>
+            <button type="button" class="sort-chip" data-sort="time_desc" onclick="setSort('time_desc')">最新</button>
+            <button type="button" class="sort-chip" data-sort="time_asc" onclick="setSort('time_asc')">最旧</button>
+            <span class="mx-1 opacity-30">|</span>
+            <span class="text-[11px] uppercase tracking-wider opacity-60 field-label">时间</span>
+            <button type="button" class="filter-chip active" data-filter="time" data-value="all" onclick="setTimeFilter('all')">全部</button>
+            <button type="button" class="filter-chip" data-filter="time" data-value="today" onclick="setTimeFilter('today')">今天</button>
+            <button type="button" class="filter-chip" data-filter="time" data-value="7d" onclick="setTimeFilter('7d')">近7天</button>
+            <button type="button" class="filter-chip" data-filter="time" data-value="30d" onclick="setTimeFilter('30d')">近30天</button>
+            <span class="mx-1 opacity-30">|</span>
+            <span class="text-[11px] uppercase tracking-wider opacity-60 field-label">操作员</span>
+            <select id="usernameFilter" class="filter-select cosmic-input text-xs py-1 px-2 rounded-md" onchange="setUsernameFilter(this.value)">
+                <option value="">全部</option>
+                <option value="way">way</option>
+                <option value="ywq">ywq</option>
+                <option value="unknown">unknown</option>
+            </select>
+            <span class="mx-1 opacity-30">|</span>
+            <label class="filter-chip cursor-pointer inline-flex items-center gap-1.5">
+                <input type="checkbox" id="hasImageFilter" class="accent-current" onchange="setHasImageFilter(this.checked)">
+                <span>仅含图</span>
+            </label>
+            <button type="button" id="clearFiltersBtn" class="text-[11px] opacity-50 hover:opacity-100 ml-2 hidden" onclick="clearAllFilters()">清除筛选</button>
+        </div>
+    </div>
+
+    <!-- 结果列表 -->
+    <div id="results" class="space-y-3"></div>
+</main>
+
+<!-- 详情侧滑 -->
+<div id="detailModal" class="fixed inset-0 z-40 hidden">
+    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeDetail()"></div>
+    <div class="absolute inset-y-0 right-0 w-full max-w-xl border-l shadow-2xl flex flex-col transition-colors duration-300 modal-panel">
+        <div class="flex items-center justify-between px-6 py-5 border-b modal-header">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full animate-pulse status-dot"></div>
+                <h2 class="font-orbitron text-base font-semibold tracking-wide modal-title">档案详情</h2>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleFullscreen()"
+                        class="p-2 rounded-lg transition-colors modal-icon-btn"
+                        title="全屏展示">
+                    <svg id="fullscreenIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"/>
+                    </svg>
+                </button>
+                <button onclick="closeDetail()" class="p-2 rounded-lg transition-colors modal-icon-btn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+            <div>
+                <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Identifier</div>
+                <div id="d-id" class="font-mono text-sm border px-3 py-2 rounded-lg break-all field-value mono"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-5">
+                <div>
+                    <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Operator</div>
+                    <div id="d-username" class="text-sm field-value"></div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Timestamp</div>
+                    <div id="d-time" class="text-sm field-value"></div>
+                </div>
+            </div>
+            <div>
+                <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Payload · fragments</div>
+                <div id="d-fragments" class="text-sm leading-relaxed border rounded-xl p-4 min-h-[140px] field-value block md-body"></div>
+            </div>
+        </div>
+        <div class="px-6 py-5 border-t flex gap-3 modal-footer">
+            <button onclick="editCurrent()"
+                    class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-opacity btn-primary">
+                修改档案
+            </button>
+            <button onclick="deleteCurrent()"
+                    class="flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors btn-danger">
+                抹除
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 全屏展示模态框 -->
+<div id="fullscreenModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-lg" onclick="closeFullscreen()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-8">
+        <div class="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl border shadow-2xl transition-colors duration-300 modal-panel">
+            <div class="absolute -top-px left-10 right-10 h-px modal-top-line"></div>
+            <div class="flex items-center justify-between px-6 py-4 border-b sticky top-0 backdrop-blur-sm z-10 modal-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full animate-pulse status-dot"></div>
+                    <h2 class="font-orbitron text-base font-semibold tracking-wide modal-title">📡 档案全息投影</h2>
+                </div>
+                <button onclick="closeFullscreen()" class="p-2 rounded-lg transition-colors modal-icon-btn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="px-8 py-6 space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2">
+                        <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Identifier</div>
+                        <div id="fs-id" class="font-mono text-base border px-4 py-3 rounded-lg break-all field-value mono"></div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Operator</div>
+                        <div id="fs-username" class="text-base border px-4 py-3 rounded-lg field-value mono"></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Timestamp</div>
+                    <div id="fs-time" class="text-base border px-4 py-3 rounded-lg field-value mono"></div>
+                </div>
+                <div>
+                    <div class="text-[10px] font-medium uppercase tracking-[0.15em] mb-1.5 field-label">Payload · fragments</div>
+                    <div id="fs-fragments" class="text-base leading-relaxed border rounded-xl p-6 min-h-[200px] field-value block md-body"></div>
+                </div>
+            </div>
+            <div class="px-8 py-4 border-t flex justify-end gap-3 rounded-b-2xl modal-footer">
+                <button onclick="closeFullscreen()" class="px-6 py-2 rounded-lg text-sm transition-colors btn-secondary">
+                    关闭投影
+                </button>
+                <button onclick="closeFullscreen(); editCurrent();"
+                        class="px-6 py-2 rounded-lg text-sm font-medium transition-opacity btn-primary">
+                    修改档案
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 档案编辑全屏模态框 -->
+<div id="formModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/90 backdrop-blur-lg" onclick="closeForm()"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-8">
+        <div class="relative w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl border shadow-2xl transition-colors duration-300 modal-panel">
+            <div class="absolute -top-px left-10 right-10 h-px modal-top-line-pink"></div>
+            <div class="flex items-center justify-between px-6 py-4 border-b sticky top-0 backdrop-blur-sm z-10 modal-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full animate-pulse status-dot-pink"></div>
+                    <h2 id="formTitle" class="font-orbitron text-base font-semibold tracking-wide modal-title">✏️ 编辑档案</h2>
+                </div>
+                <button onclick="closeForm()" class="p-2 rounded-lg transition-colors modal-icon-btn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form onsubmit="submitForm(event)" class="px-8 py-6 space-y-5">
+                <input type="hidden" id="f-es-id">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-medium mb-1.5 tracking-wide field-label">文档 ID <span class="font-normal opacity-60">(可选)</span></label>
+                        <input id="f-id" type="text"
+                               class="cosmic-input w-full px-4 py-3 text-base rounded-lg focus:outline-none transition-all"
+                               placeholder="自定义 id，留空自动生成">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium mb-1.5 tracking-wide field-label">操作员</label>
+                        <input id="f-username" type="text"
+                               class="cosmic-input w-full px-4 py-3 text-base rounded-lg focus:outline-none transition-all"
+                               placeholder="username">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium mb-1.5 tracking-wide field-label">时间戳</label>
+                    <input id="f-time" type="text"
+                           class="cosmic-input w-full px-4 py-3 text-base rounded-lg focus:outline-none transition-all"
+                           placeholder="yyyy-MM-dd HH:mm:ss">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-medium tracking-wide field-label">载荷内容 <span class="req-star">*</span> <span class="opacity-50 font-normal">· Markdown · 可粘贴/拖入图片</span></label>
+                        <button type="button" id="mdPreviewToggle" onclick="toggleMdPreview()"
+                                class="text-xs px-2.5 py-1 rounded-md transition-colors md-toolbar-btn" title="查看 / 编辑 Markdown 源码">
+                            源码
+                        </button>
+                    </div>
+
+                    <!-- Markdown 工具栏 -->
+                    <div class="md-toolbar" id="mdToolbar">
+                        <button type="button" class="md-toolbar-btn" onclick="mdBold()" title="粗体 **text**"><b>B</b></button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdItalic()" title="斜体 *text*"><i>I</i></button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdStrike()" title="删除线 ~~text~~"><s>S</s></button>
+                        <span class="md-toolbar-sep"></span>
+                        <button type="button" class="md-toolbar-btn" onclick="mdH1()" title="一级标题">H1</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdH2()" title="二级标题">H2</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdH3()" title="三级标题">H3</button>
+                        <span class="md-toolbar-sep"></span>
+                        <button type="button" class="md-toolbar-btn" onclick="mdUl()" title="无序列表">• 列表</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdOl()" title="有序列表">1. 列表</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdQuote()" title="引用">❝ 引用</button>
+                        <span class="md-toolbar-sep"></span>
+                        <button type="button" class="md-toolbar-btn" onclick="mdCode()" title="行内代码">`code`</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdCodeBlock()" title="代码块">```</button>
+                        <span class="md-toolbar-sep"></span>
+                        <button type="button" class="md-toolbar-btn" onclick="mdLink()" title="链接">🔗</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdImage()" title="图片链接 ![alt](url)">🖼</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdUploadImage()" title="上传/选择本地图片（将转为 Base64）">📷 上传</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdTable()" title="表格">表格</button>
+                        <button type="button" class="md-toolbar-btn" onclick="mdHr()" title="分割线">—</button>
+                        <span class="md-toolbar-sep"></span>
+                        <span id="mdImageStatus" class="hidden text-[11px] opacity-70 px-1"></span>
+                    </div>
+                    <input type="file" id="mdImageFileInput" accept="image/*" multiple class="hidden">
+
+                    <!-- 可视化编辑器：图片以真实 <img> 显示 -->
+                    <div id="f-fragments-visual"
+                         class="cosmic-input w-full px-4 py-3 text-base rounded-b-lg min-h-[240px] max-h-[50vh] overflow-y-auto md-body md-visual-editor"
+                         contenteditable="true"
+                         data-placeholder="输入档案内容，支持 Markdown…&#10;可直接粘贴或拖入图片"
+                         style="border-top-left-radius: 0; border-top-right-radius: 0; outline: none;"></div>
+                    <!-- 源码模式 textarea（默认隐藏） -->
+                    <textarea id="f-fragments" rows="10"
+                              class="hidden cosmic-input w-full px-4 py-3 text-base rounded-b-lg focus:outline-none transition-all resize-y font-mono leading-relaxed"
+                              placeholder="Markdown 源码（含 base64 图片）"
+                              style="border-top-left-radius: 0; border-top-right-radius: 0;"></textarea>
+                </div>
+                <div class="pt-3 flex gap-3">
+                    <button type="button" onclick="closeForm()"
+                            class="flex-1 py-3 text-sm font-medium rounded-lg transition-colors btn-secondary">
+                        取消
+                    </button>
+                    <button type="submit" id="formSubmitBtn"
+                            class="flex-1 py-3 rounded-lg text-sm font-medium transition-opacity btn-primary">
+                        写入
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================================================
+    // 主题控制
+    // ==========================================================================
+    const THEME_KEY = 'blackhole_theme';
+
+    function initTheme() {
+        const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+        applyTheme(savedTheme);
+    }
+
+    function toggleThemePanel(event) {
+        event.stopPropagation();
+        const panel = document.getElementById('themePanel');
+        if (panel.style.display === 'block') {
+            closeThemePanel();
+        } else {
+            panel.style.display = 'block';
+        }
+    }
+
+    function closeThemePanel() {
+        const panel = document.getElementById('themePanel');
+        if (panel.style.display === 'block') {
+            panel.style.display = 'none';
+        }
+    }
+
+    function selectTheme(themeName) {
+        applyTheme(themeName);
+        localStorage.setItem(THEME_KEY, themeName);
+        closeThemePanel();
+    }
+
+    function applyTheme(themeName) {
+        document.documentElement.setAttribute('data-theme', themeName);
+        document.querySelectorAll('.theme-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.theme === themeName);
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        const widget = document.getElementById('themeWidget');
+        if (widget && !widget.contains(event.target)) {
+            closeThemePanel();
+        }
+    });
+
+    // 初始化主题
+    initTheme();
+</script>
+
+</body>
+</html>
