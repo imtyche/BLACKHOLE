@@ -350,12 +350,6 @@ async function fetchSearchPage(reset) {
         const total = data.hits?.total?.value ?? data.hits?.total ?? 0;
         searchState.total = total;
 
-        // 更新操作员下拉
-        /*if (reset && data.aggregations?.users?.buckets) {
-            searchState.availableUsers = data.aggregations.users.buckets.map(b => b.key);
-            updateUsernameFilterOptions();
-        }*/
-
         const resultsEl = document.getElementById('results');
         const toolbar = document.getElementById('searchToolbar');
 
@@ -497,23 +491,6 @@ function clearAllFilters() {
     updateToolbarUI();
     reSearch();
 }
-
-/*function updateUsernameFilterOptions() {
-    const sel = document.getElementById('usernameFilter');
-    if (!sel) return;
-    const current = searchState.filters.username;
-    sel.innerHTML = '<option value="">全部</option>';
-    sel.innerHTML = '<option value="way">way</option>';
-    sel.innerHTML = '<option value="ywq">ywq</option>';
-    sel.innerHTML = '<option value="unknown">unknown</option>';
-    (searchState.availableUsers || []).forEach(u => {
-        const opt = document.createElement('option');
-        opt.value = u;
-        opt.textContent = u;
-        if (u === current) opt.selected = true;
-        sel.appendChild(opt);
-    });
-}*/
 
 function updateToolbarUI() {
     // 排序芯片
