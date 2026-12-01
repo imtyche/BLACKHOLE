@@ -1,4 +1,14 @@
 const ES_BASE = 'http://192.168.31.111:9200';
+
+// ---- Elasticsearch 认证（Basic Auth）----
+const ES_USER = 'elastic';
+const ES_PASSWORD = 'shujuku129!';
+const ES_AUTH = 'Basic ' + btoa(`${ES_USER}:${ES_PASSWORD}`);
+
+function esHeaders(extra = {}) {
+    return { 'Content-Type': 'application/json', 'Authorization': ES_AUTH, ...extra };
+}
+
 let currentDoc = null;
 let isEditMode = false;
 
@@ -316,7 +326,7 @@ async function fetchSearchPage(reset) {
     async function doFetch(reqBody) {
         const res = await fetch(`${ES_BASE}/${encodeURIComponent(index)}/_search`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: esHeaders(),
             body: JSON.stringify(reqBody)
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
@@ -358,6 +368,11 @@ async function fetchSearchPage(reset) {
             updateToolbarUI();
 
             if (hits.length === 0) {
+                // 无结果时推荐热搜词，点击直接搜索
+                const hotList = await fetchTopHotWords();
+                const hotChips = (hotList || []).slice(0, 6).map(item =>
+                    `<button type="button" class="hot-chip" data-word="${escapeHtml(item.keyword)}">${escapeHtml(item.keyword)}</button>`
+                ).join('');
                 resultsEl.innerHTML = `
                 <div class="text-center py-20">
                   <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-purple-800/50 bg-void-900 mb-4">
@@ -367,7 +382,17 @@ async function fetchSearchPage(reset) {
                   </div>
                   <p class="text-slate-500">虚空中未发现匹配「${escapeHtml(q)}」的信号</p>
                   <p class="text-xs text-slate-600 mt-2">可尝试调整语法、放宽时间范围或清除筛选</p>
+                  ${hotChips ? `<div class="mt-6"><p class="text-[11px] uppercase tracking-wider text-slate-600 mb-3">大家都在搜</p><div class="flex flex-wrap items-center justify-center gap-2">${hotChips}</div></div>` : ''}
                 </div>`;
+                resultsEl.querySelectorAll('.hot-chip').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const word = btn.dataset.word;
+                        if (!word) return;
+                        document.getElementById('queryInput').value = word;
+                        saveOrUpdateHotWord(word);
+                        doSearch();
+                    });
+                });
                 searchState.exhausted = true;
                 setStatus('');
                 return;
@@ -667,6 +692,7 @@ function renderSuggestions(suggestions, query) {
             if (word) {
                 document.getElementById('queryInput').value = word;
                 container.classList.add('hidden');
+                saveOrUpdateHotWord(word);
                 doSearch();
             }
         });
@@ -742,7 +768,7 @@ async function fetchHotWordSuggestions(query) {
     try {
         const response = await fetch(`${ES_BASE}/gz_hot_word/_search`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: esHeaders(),
             body: JSON.stringify({
                 size: 5,
                 query: {
@@ -771,6 +797,101 @@ async function fetchHotWordSuggestions(query) {
     }
 }
 
+// ==========================================================================
+// 热搜榜（无输入时默认展示搜索次数最多的 10 条）
+// ==========================================================================
+
+const HOT_WORDS_SIZE = 10;
+const HOT_WORDS_TTL = 60 * 1000; // 缓存 60 秒，避免频繁查询
+let hotWordsCache = null;
+let hotWordsCacheTime = 0;
+
+async function fetchTopHotWords(force = false) {
+    if (!force && hotWordsCache && Date.now() - hotWordsCacheTime < HOT_WORDS_TTL) {
+        return hotWordsCache;
+    }
+    try {
+        const response = await fetch(`${ES_BASE}/gz_hot_word/_search`, {
+            method: 'POST',
+            headers: esHeaders(),
+            body: JSON.stringify({
+                size: HOT_WORDS_SIZE,
+                query: { match_all: {} },
+                sort: [{ times: { order: 'desc' } }]
+            })
+        });
+        if (!response.ok) return hotWordsCache || [];
+        const data = await response.json();
+        const list = (data.hits?.hits || [])
+            .map(hit => ({
+                keyword: hit._source?.keyword || '',
+                times: hit._source?.times || 0
+            }))
+            .filter(item => item.keyword);
+        hotWordsCache = list;
+        hotWordsCacheTime = Date.now();
+        return list;
+    } catch (err) {
+        console.warn('Failed to fetch hot words:', err);
+        return hotWordsCache || [];
+    }
+}
+
+/** 渲染热搜榜下拉（复用联想词容器） */
+function renderHotList(list) {
+    const container = getSuggestionContainer();
+    if (!list || !list.length) {
+        hideSuggestions();
+        return;
+    }
+
+    let html = '<div class="suggestion-hot-header">🔥 热搜榜</div>';
+    list.forEach((item, index) => {
+        const rank = index + 1;
+        html += `
+        <div class="suggestion-item hot-item${rank <= 3 ? ' hot-top' : ''}" data-index="${index}" data-word="${escapeHtml(item.keyword)}">
+            <span class="hot-rank hot-rank-${rank}">${rank}</span>
+            <span class="hot-word">${escapeHtml(item.keyword)}</span>
+            <span class="hot-count">${escapeHtml(String(item.times))} 次</span>
+        </div>`;
+    });
+
+    container.innerHTML = html;
+    container.classList.remove('hidden');
+    selectedSuggestionIndex = -1;
+
+    container.querySelectorAll('.suggestion-item').forEach(el => {
+        el.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            const word = this.dataset.word;
+            if (word) {
+                document.getElementById('queryInput').value = word;
+                hideSuggestions();
+                saveOrUpdateHotWord(word);
+                doSearch();
+            }
+        });
+        el.addEventListener('mouseenter', function () {
+            const idx = parseInt(this.dataset.index);
+            if (!isNaN(idx)) {
+                selectedSuggestionIndex = idx;
+                container.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.classList.toggle('active', parseInt(item.dataset.index) === idx);
+                });
+            }
+        });
+    });
+}
+
+/** 展示热搜榜（仅在输入为空时生效） */
+async function showHotWords() {
+    const list = await fetchTopHotWords();
+    // 等待期间用户可能已经输入内容，此时交给普通联想处理
+    const input = document.getElementById('queryInput');
+    if (input && input.value.trim()) return;
+    renderHotList(list);
+}
+
 async function saveOrUpdateHotWord(keyword) {
     const trimmed = keyword.trim();
     if (!trimmed) return;
@@ -780,7 +901,7 @@ async function saveOrUpdateHotWord(keyword) {
     try {
         fetch(`${ES_BASE}/gz_hot_word/_update/${docId}?refresh=true`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: esHeaders(),
             body: JSON.stringify({
                 script: {
                     source: "ctx._source.times += 1",
@@ -793,7 +914,12 @@ async function saveOrUpdateHotWord(keyword) {
                 }
             })
         }).then(res => {
-            if (!res.ok) console.warn('Failed to record hot word status:', res.statusText);
+            if (res.ok) {
+                // 热度已变化，使缓存失效，下次展示热搜榜时重新拉取最新排名
+                hotWordsCacheTime = 0;
+            } else {
+                console.warn('Failed to record hot word status:', res.statusText);
+            }
         }).catch(err => console.error('Error recording hot word:', err));
     } catch (e) {
         console.error('Asynchronous save failed:', e);
@@ -830,7 +956,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const query = e.target.value.trim();
 
         if (!query) {
-            hideSuggestions();
+            showHotWords();
             return;
         }
 
@@ -845,7 +971,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 200);
     });
 
-    // 输入框获得焦点时，如果有内容且联想词列表为空，尝试重新获取
+    // 输入框获得焦点时：有内容走联想，无内容显示热搜榜
     queryInput.addEventListener('focus', async (e) => {
         const query = e.target.value.trim();
         if (query) {
@@ -858,8 +984,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     console.error('Error fetching suggestions on focus:', err);
                 }
             }
+        } else {
+            showHotWords();
         }
     });
+
+    // 页面加载：预热热搜缓存（不自动展开面板，聚焦/点击输入框时展示）
+    fetchTopHotWords();
 
     // 点击其他地方隐藏联想词
     document.addEventListener('click', (e) => {
@@ -1105,7 +1236,7 @@ async function submitForm(e) {
         if (isEditMode && esId) {
             const res = await fetch(`${ES_BASE}/${encodeURIComponent(index)}/_update/${encodeURIComponent(esId)}?refresh=true`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: esHeaders(),
                 body: JSON.stringify({ doc: body })
             });
             if (!res.ok) throw new Error(await res.text());
@@ -1117,7 +1248,7 @@ async function submitForm(e) {
             const method = customId ? 'PUT' : 'POST';
             const res = await fetch(url, {
                 method,
-                headers: { 'Content-Type': 'application/json' },
+                headers: esHeaders(),
                 body: JSON.stringify(body)
             });
             if (!res.ok) throw new Error(await res.text());
@@ -1145,7 +1276,7 @@ async function deleteCurrent() {
     try {
         const res = await fetch(
             `${ES_BASE}/${encodeURIComponent(index)}/_doc/${encodeURIComponent(currentDoc._id)}?refresh=true`,
-            { method: 'DELETE' }
+            { method: 'DELETE', headers: esHeaders() }
         );
         if (!res.ok) throw new Error(await res.text());
 
